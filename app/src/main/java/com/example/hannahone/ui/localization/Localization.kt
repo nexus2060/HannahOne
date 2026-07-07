@@ -57,7 +57,7 @@ object AppStrings {
         "no_max_score" to "No Limit",
         "new_game" to "New Game",
         "close" to "Close",
-        "score_tip" to "Tip: Tap number (+1) | Tap name (-1)",
+        "score_tip" to "Tip: Tap number +1, Tap name -1",
         "enable_sound" to "Sound Effects",
         "enable_vibration" to "Vibration Feedback",
         "ok" to "OK"
@@ -117,7 +117,7 @@ object AppStrings {
         "no_max_score" to "ไม่จำกัด",
         "new_game" to "เริ่มเกมใหม่",
         "close" to "ปิด",
-        "score_tip" to "Tip: แตะตัวเลข (+1) | แตะชื่อ (-1)",
+        "score_tip" to "Tip : แตะตัวเลข +1 , แตะชื่อ -1",
         "enable_sound" to "เสียงเอฟเฟกต์",
         "enable_vibration" to "การสั่นสะเทือน",
         "ok" to "ตกลง"

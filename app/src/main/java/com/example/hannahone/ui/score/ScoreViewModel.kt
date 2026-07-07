@@ -20,7 +20,7 @@ data class ScoreUiState(
     val maxScore: Int? = null,
     val winnerPlayer: Player? = null,
     val showSettingsDialog: Boolean = false,
-    val showTip: Boolean = true,
+    val showTip: Boolean = false,
     val enableSound: Boolean = true,
     val enableVibration: Boolean = true
 )
@@ -91,7 +91,8 @@ class ScoreViewModel : ViewModel() {
             state.copy(
                 players = updatedPlayers,
                 showAddPlayerDialog = false,
-                winnerPlayer = winner
+                winnerPlayer = winner,
+                showTip = if (state.players.isEmpty()) true else state.showTip
             )
         }
     }
@@ -118,7 +119,11 @@ class ScoreViewModel : ViewModel() {
             val winner = state.maxScore?.let { max ->
                 updatedPlayers.firstOrNull { it.score >= max }
             }
-            state.copy(players = updatedPlayers, winnerPlayer = winner)
+            state.copy(
+                players = updatedPlayers,
+                winnerPlayer = winner,
+                showTip = if (updatedPlayers.isEmpty()) false else state.showTip
+            )
         }
     }
 
@@ -156,8 +161,7 @@ class ScoreViewModel : ViewModel() {
         _uiState.update { state ->
             state.copy(
                 players = state.players.map { player -> player.copy(score = 0) },
-                winnerPlayer = null,
-                showTip = true
+                winnerPlayer = null
             )
         }
     }
@@ -166,7 +170,8 @@ class ScoreViewModel : ViewModel() {
         _uiState.update { state ->
             state.copy(
                 players = emptyList(),
-                winnerPlayer = null
+                winnerPlayer = null,
+                showTip = false
             )
         }
     }

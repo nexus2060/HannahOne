@@ -99,4 +99,45 @@ class MainScreenViewModelTest {
         assertEquals(0, viewModel.uiState.value.players[0].score)
         assertEquals(0, viewModel.uiState.value.players[1].score)
     }
+
+    @Test
+    fun scoreboardViewModel_showTip_logic() {
+        val viewModel = ScoreViewModel()
+        // 1. Initially false
+        assertFalse(viewModel.uiState.value.showTip)
+
+        // 2. Add first player -> showTip becomes true
+        viewModel.addPlayer("Alice", viewModel.availableColors.first())
+        assertTrue(viewModel.uiState.value.showTip)
+
+        // 3. Add second player -> showTip remains true
+        viewModel.addPlayer("Bob", viewModel.availableColors.first())
+        assertTrue(viewModel.uiState.value.showTip)
+
+        // 4. Dismiss tip -> showTip becomes false
+        viewModel.dismissTip()
+        assertFalse(viewModel.uiState.value.showTip)
+
+        // 5. Reset scores -> showTip remains false
+        viewModel.resetScores()
+        assertFalse(viewModel.uiState.value.showTip)
+
+        // 6. Delete Bob (Alice remains) -> showTip remains false
+        val bobId = viewModel.uiState.value.players.first { it.name == "Bob" }.id
+        viewModel.deletePlayer(bobId)
+        assertFalse(viewModel.uiState.value.showTip)
+
+        // 7. Delete Alice (no players left) -> showTip becomes false
+        val aliceId = viewModel.uiState.value.players.first { it.name == "Alice" }.id
+        viewModel.deletePlayer(aliceId)
+        assertFalse(viewModel.uiState.value.showTip)
+
+        // 8. Add player again (when empty) -> showTip becomes true
+        viewModel.addPlayer("Charlie", viewModel.availableColors.first())
+        assertTrue(viewModel.uiState.value.showTip)
+
+        // 9. Clear all players -> showTip becomes false
+        viewModel.clearAllPlayers()
+        assertFalse(viewModel.uiState.value.showTip)
+    }
 }
