@@ -428,7 +428,8 @@ fun ScoreBoardScreen(
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(bottom = 32.dp)
+                    .navigationBarsPadding()
+                    .padding(bottom = 48.dp)
                     .padding(horizontal = 24.dp)
                     .background(Color.Black.copy(alpha = 0.75f), RoundedCornerShape(12.dp))
                     .border(1.dp, Color.White.copy(alpha = 0.15f), RoundedCornerShape(12.dp))
@@ -512,7 +513,7 @@ fun PlayerBlock(
             ) {
                 Text(
                     text = player.score.toString(),
-                    fontSize = if (isLandscape) 90.sp else 120.sp,
+                    fontSize = if (isLandscape) 105.sp else 120.sp,
                     fontWeight = FontWeight.Normal,
                     color = contrastColor,
                     style = textStyle
@@ -537,7 +538,7 @@ fun PlayerBlock(
             ) {
                 Text(
                     text = player.name,
-                    fontSize = if (isLandscape) 28.sp else 36.sp,
+                    fontSize = if (isLandscape) 32.sp else 36.sp,
                     fontWeight = FontWeight.Normal,
                     color = contrastColor,
                     style = textStyle,

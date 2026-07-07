@@ -181,6 +181,16 @@ fun SettingScreen(
                     }
                 }
             }
+
+            Text(
+                text = AppStrings.get("footer_text", currentLanguage),
+                style = MaterialTheme.typography.labelMedium.copy(
+                    color = if (isDark) Color.DarkGray else Color.Gray
+                ),
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 24.dp)
+            )
         }
     }
 }

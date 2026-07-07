@@ -67,14 +67,14 @@ fun MainScreen(
             .safeDrawingPadding() // Ensures elements respect physical notches and system bars
             .padding(horizontal = 24.dp, vertical = 16.dp) // Main container horizontal padding
     ) {
-        val (settingsBtn, header, cards, footer) = createRefs()
+        val (settingsBtn, header, cards) = createRefs()
 
         // Settings Button in Top-Right
         IconButton(
             onClick = { onItemClick(Settings) },
             modifier = Modifier.constrainAs(settingsBtn) {
                 top.linkTo(parent.top, margin = 8.dp)
-                end.linkTo(parent.end, margin = 8.dp)
+                end.linkTo(parent.end, margin = (-12).dp)
             }
         ) {
             Icon(
@@ -111,7 +111,7 @@ fun MainScreen(
                 .fillMaxWidth()
                 .constrainAs(cards) {
                     top.linkTo(header.bottom)
-                    bottom.linkTo(footer.top)
+                    bottom.linkTo(parent.bottom)
                     start.linkTo(parent.start)
                     end.linkTo(parent.end)
                 },
@@ -122,7 +122,7 @@ fun MainScreen(
                 title = AppStrings.get("random_wheel", currentLanguage),
                 description = AppStrings.get("random_wheel_desc", currentLanguage),
                 icon = Icons.Default.Casino,
-                gradientColors = listOf(Color(0xFFD81B60), Color(0xFF880E4F)), // Rich Magenta to Dark Wine Magenta
+                gradientColors = listOf(Color(0xFFFF2A6D), Color(0xFF9B00E8)), // Vibrant Neon Magenta to Electric Violet
                 onClick = { onItemClick(RandomWheel) }
             )
 
@@ -136,21 +136,6 @@ fun MainScreen(
                 onClick = { onItemClick(ScoreBoard) }
             )
         }
-
-        // Footer Section
-        Text(
-            text = AppStrings.get("footer_text", currentLanguage),
-            style = MaterialTheme.typography.labelMedium.copy(
-                color = if (isDark) Color.DarkGray else Color.Gray
-            ),
-            modifier = Modifier
-                .padding(bottom = 16.dp)
-                .constrainAs(footer) {
-                    bottom.linkTo(parent.bottom)
-                    start.linkTo(parent.start)
-                    end.linkTo(parent.end)
-                }
-        )
     }
 }
 
