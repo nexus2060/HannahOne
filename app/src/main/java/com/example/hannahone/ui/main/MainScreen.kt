@@ -95,7 +95,7 @@ fun MainScreen(
             }
         ) {
             Text(
-                text = "HannahOne", // Remains in English verbatim
+                text = "Hannah One", // Remains in English verbatim
                 style = MaterialTheme.typography.displayMedium.copy(
                     fontWeight = FontWeight.Bold,
                     color = if (isDark) Color.White else Color(0xFF0F0C20),
@@ -122,7 +122,7 @@ fun MainScreen(
                 title = AppStrings.get("random_wheel", currentLanguage),
                 description = AppStrings.get("random_wheel_desc", currentLanguage),
                 icon = Icons.Default.Casino,
-                gradientColors = listOf(Color(0xFF8E2DE2), Color(0xFF4A00E0)), // Vibrant purple to blue (purple experience card)
+                gradientColors = listOf(Color(0xFFD81B60), Color(0xFF880E4F)), // Rich Magenta to Dark Wine Magenta
                 onClick = { onItemClick(RandomWheel) }
             )
 

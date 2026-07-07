@@ -162,7 +162,11 @@ fun RandomWheelScreen(
                 Box(
                     modifier = Modifier
                         .size(240.dp)
-                        .align(Alignment.CenterHorizontally),
+                        .align(Alignment.CenterHorizontally)
+                        .clickable(
+                            enabled = !state.isSpinning && state.activeLetters.isNotEmpty() && !state.showResultPanel,
+                            onClick = { viewModel.spinWheel() }
+                        ),
                     contentAlignment = Alignment.Center
                 ) {
                     // Glowing outer ring and wheel spokes
@@ -177,22 +181,22 @@ fun RandomWheelScreen(
                         val arcSize = Size(arcRadius * 2, arcRadius * 2)
                         val arcTopLeft = Offset(center.x - arcRadius, center.y - arcRadius)
 
-                        // Draw colorful glowing neon sectors
+                        // Draw colorful solid bright sectors
                         val divisions = 12
                         val anglePerSector = 360f / divisions
                         val sectorColors = listOf(
-                            Color(0xFFFF007F).copy(alpha = 0.45f), // Neon Pink
-                            Color(0xFF8E2DE2).copy(alpha = 0.45f), // Deep Purple
-                            Color(0xFF00F2FE).copy(alpha = 0.45f), // Cyan
-                            Color(0xFFFFD700).copy(alpha = 0.45f), // Gold
-                            Color(0xFF4FACFE).copy(alpha = 0.45f), // Soft Blue
-                            Color(0xFFFF8C00).copy(alpha = 0.45f), // Orange
-                            Color(0xFF39FF14).copy(alpha = 0.45f), // Neon Green
-                            Color(0xFFC71585).copy(alpha = 0.45f), // Magenta
-                            Color(0xFF00FFCC).copy(alpha = 0.45f), // Mint
-                            Color(0xFFFF4500).copy(alpha = 0.45f), // Flame Orange
-                            Color(0xFF9400D3).copy(alpha = 0.45f), // Violet
-                            Color(0xFF00E5FF).copy(alpha = 0.45f)  // Aqua
+                            Color(0xFFFF3B30), // Red
+                            Color(0xFFFF9500), // Orange
+                            Color(0xFFFFCC00), // Yellow
+                            Color(0xFF34C759), // Green
+                            Color(0xFF00C7BE), // Teal
+                            Color(0xFF30B0C7), // Cyan
+                            Color(0xFF007AFF), // Blue
+                            Color(0xFF5856D6), // Indigo
+                            Color(0xFFAF52DE), // Purple
+                            Color(0xFFFF2D55), // Pink
+                            Color(0xFFE040FB), // Bright Purple
+                            Color(0xFF00E676)  // Accent Green
                         )
 
                         for (i in 0 until divisions) {
@@ -207,16 +211,9 @@ fun RandomWheelScreen(
                             )
                         }
 
-                        // Base outer neon ring
+                        // Clean solid outer ring
                         drawCircle(
-                            brush = Brush.sweepGradient(
-                                colors = listOf(
-                                    Color(0xFF8E2DE2),
-                                    Color(0xFF4A00E0),
-                                    Color(0xFF00c6ff),
-                                    Color(0xFF8E2DE2)
-                                )
-                            ),
+                            color = if (isDark) Color(0xFFE5E5EA) else Color(0xFF8E8E93),
                             radius = radius - 8f,
                             style = Stroke(width = 6f)
                         )
@@ -227,7 +224,7 @@ fun RandomWheelScreen(
                             val endX = center.x + arcRadius * cos(angleRad).toFloat()
                             val endY = center.y + arcRadius * sin(angleRad).toFloat()
                             drawLine(
-                                color = Color.White.copy(alpha = 0.25f),
+                                color = Color.White.copy(alpha = 0.5f),
                                 start = center,
                                 end = Offset(endX, endY),
                                 strokeWidth = 3f
@@ -251,24 +248,24 @@ fun RandomWheelScreen(
                         }
                         drawPath(
                             path = path,
-                            color = Color(0xFFFF007F) // Hot Pink indicator
+                            color = Color(0xFFFF3B30) // Solid Red pointer
                         )
                     }
 
-                    // Central Glowing Hub
+                    // Central Hub
                     Box(
                         modifier = Modifier
                             .size(90.dp)
-                            .shadow(16.dp, CircleShape, ambientColor = Color(0xFF8E2DE2))
-                            .background(Color(0xFF1E1C38), CircleShape)
-                            .border(3.dp, Color(0xFF8E2DE2), CircleShape),
+                            .shadow(6.dp, CircleShape)
+                            .background(if (isDark) Color(0xFF2C2C2E) else Color.White, CircleShape)
+                            .border(3.dp, if (isDark) Color(0xFFE5E5EA) else Color(0xFF8E8E93), CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
                             text = displayLetter,
                             style = MaterialTheme.typography.headlineMedium.copy(
                                 fontWeight = FontWeight.Bold,
-                                color = Color.White,
+                                color = if (isDark) Color.White else Color(0xFF0F0C20),
                                 fontSize = 36.sp
                             )
                         )

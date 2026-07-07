@@ -42,7 +42,25 @@ object AppStrings {
         "dark_mode" to "Dark Mode",
         "light_mode" to "Light Mode",
         "system_default" to "System Default",
-        "theme_desc" to "Select the app display appearance mode."
+        "theme_desc" to "Select the app display appearance mode.",
+        "max_score" to "Max Score",
+        "enable_max_score" to "Set Max Score Goal",
+        "winner_title" to "Winner!",
+        "winner_is" to "%s is the Winner!",
+        "score_summary" to "Score Summary",
+        "player_color_title" to "Player color",
+        "current_color" to "Current color:",
+        "edit_player" to "Edit Player",
+        "save" to "Save",
+        "delete" to "Delete",
+        "scoreboard_settings" to "Scoreboard Settings",
+        "no_max_score" to "No Limit",
+        "new_game" to "New Game",
+        "close" to "Close",
+        "score_tip" to "Tip: Tap number (+1) | Tap name (-1)",
+        "enable_sound" to "Sound Effects",
+        "enable_vibration" to "Vibration Feedback",
+        "ok" to "OK"
     )
 
     private val th = mapOf(
@@ -84,7 +102,25 @@ object AppStrings {
         "dark_mode" to "โหมดมืด",
         "light_mode" to "โหมดสว่าง",
         "system_default" to "ค่าเริ่มต้นระบบ",
-        "theme_desc" to "เลือกโหมดการแสดงผลของแอปพลิเคชัน"
+        "theme_desc" to "เลือกโหมดการแสดงผลของแอปพลิเคชัน",
+        "max_score" to "คะแนนสูงสุด",
+        "enable_max_score" to "กำหนดคะแนนสูงสุด",
+        "winner_title" to "ผู้ชนะ!",
+        "winner_is" to "%s ได้รับชัยชนะ!",
+        "score_summary" to "สรุปคะแนน",
+        "player_color_title" to "สีผู้เล่น",
+        "current_color" to "สีปัจจุบัน:",
+        "edit_player" to "แก้ไขผู้เล่น",
+        "save" to "บันทึก",
+        "delete" to "ลบ",
+        "scoreboard_settings" to "การตั้งค่ากระดานคะแนน",
+        "no_max_score" to "ไม่จำกัด",
+        "new_game" to "เริ่มเกมใหม่",
+        "close" to "ปิด",
+        "score_tip" to "Tip: แตะตัวเลข (+1) | แตะชื่อ (-1)",
+        "enable_sound" to "เสียงเอฟเฟกต์",
+        "enable_vibration" to "การสั่นสะเทือน",
+        "ok" to "ตกลง"
     )
 
     fun get(key: String, lang: AppLanguage): String {
